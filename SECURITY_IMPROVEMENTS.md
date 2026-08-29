@@ -7,14 +7,15 @@ Este documento descreve todas as melhorias de segurança implementadas no projet
 ### 🚨 Vulnerabilidades Corrigidas
 
 #### 1. **Vulnerabilidades de Dependências (npm audit)**
+- ✅ **ip-address** (GHSA-mwp4-54f8-5fhr / CVE-2026-69192): Corrigido parsing octal/decimal de octetos com zero à esquerda via atualização para `ip-address@10.5.0` (em `express-rate-limit@8.7.0`)
 - ✅ **path-to-regexp**: Corrigido ReDoS via múltiplos parâmetros de rota
 - ✅ **minimatch**: Corrigido ReDoS com backtracking combinatorial
-- ✅ **mongoose**: Atualizado (vulnerabilidade de injeção de busca)
+- ✅ **mongoose**: Atualizado (vulnerabilidade de injeção de busca e prototype pollution)
 - ✅ **jws**: Corrigido verificação de assinatura HMAC
-- ✅ **bcrypt**: Atualizado de 5.1.1 para 6.0.0
+- ✅ **bcrypt**: Atualizado para 6.0.0
 - ✅ **qs, cookie, body-parser, send, tar, brace-expansion**: Todas atualizadas
 
-**Resultado**: De 14 vulnerabilidades (3 baixas, 2 moderadas, 8 altas, 1 crítica) → **0 vulnerabilidades**
+**Resultado**: **0 vulnerabilidades** no `npm audit`
 
 ### 🔐 Melhorias de Código Implementadas
 
@@ -78,12 +79,12 @@ Este documento descreve todas as melhorias de segurança implementadas no projet
 {
   "dependencies": {
     "bcrypt": "^6.0.0",
-    "express": "^4.22.1",
-    "express-rate-limit": "^7.x.x",
-    "helmet": "^7.x.x",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.23.1",
-    "dotenv": "^16.x.x"
+    "mongoose": "^8.24.4"
   }
 }
 ```
