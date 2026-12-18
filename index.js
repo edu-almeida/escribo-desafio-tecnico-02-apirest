@@ -36,9 +36,7 @@ app.use(bodyParser.json({ limit: '10mb' }));
 app.use(bodyParser.urlencoded({ limit: '10mb', extended: true }));
 
 // Conexão com MongoDB
-mongoose.connect(MONGODB_URI, { 
-    useNewUrlParser: true, 
-    useUnifiedTopology: true,
+mongoose.connect(MONGODB_URI, {
     serverSelectionTimeoutMS: 5000,
 });
 

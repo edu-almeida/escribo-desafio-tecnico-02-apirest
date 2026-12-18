@@ -46,11 +46,10 @@ const userSchema = new mongoose.Schema({
 });
 
 // Adicionar timestamp automático na atualização
-userSchema.pre('save', function(next) {
+userSchema.pre('save', function() {
     if (!this.isNew) {
         this.data_atualizacao = new Date();
     }
-    next();
 });
 
 module.exports = mongoose.model('User', userSchema);
