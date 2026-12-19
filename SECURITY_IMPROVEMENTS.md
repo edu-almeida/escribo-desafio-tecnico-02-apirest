@@ -7,6 +7,8 @@ Este documento descreve todas as melhorias de segurança implementadas no projet
 ### 🚨 Vulnerabilidades Corrigidas
 
 #### 1. **Vulnerabilidades de Dependências (npm audit)**
+- ✅ **mongoose** (GHSA-8332-j7wj-wjw4 / CVE-2026-125117): Corrigida sobrescrita de propriedades herdadas (DoS e estado compartilhado de schema) via atualização para `mongoose@9.13.6` (também corrige `CVE-2026-125116`, `CVE-2026-125118`, `CVE-2026-125119`, `CVE-2026-142595`, `CVE-2026-142596` e `CVE-2026-142597`) e driver `mongodb` para `7.9.x` (corrige `GHSA-qmhq-mh7j-xr7c` / `CVE-2026-126837`, `GHSA-77w5-j825-v4qm` / `CVE-2026-119179` e `GHSA-c5cf-gf4q-92vj` / `CVE-2026-126835`)
+- ✅ **express, express-rate-limit e transitivas**: Atualizados `express` (`4.22.3`), `express-rate-limit` (`8.7.6`), `body-parser` (`1.20.9`), `proxy-addr` (`2.0.8`), `qs` (`6.16.3`), `ip-address` (`10.7.7`) e `semver` (`7.8.6`) para eliminar vulnerabilidades adicionais do `npm audit`
 - ✅ **ip-address** (GHSA-mwp4-54f8-5fhr / CVE-2026-69192): Corrigido parsing octal/decimal de octetos com zero à esquerda via atualização para `ip-address@10.5.0` (em `express-rate-limit@8.7.0`)
 - ✅ **path-to-regexp**: Corrigido ReDoS via múltiplos parâmetros de rota
 - ✅ **minimatch**: Corrigido ReDoS com backtracking combinatorial
@@ -80,11 +82,11 @@ Este documento descreve todas as melhorias de segurança implementadas no projet
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^17.4.2",
-    "express": "^4.22.2",
-    "express-rate-limit": "^8.7.0",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.6",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.24.4"
+    "mongoose": "^9.13.6"
   }
 }
 ```
